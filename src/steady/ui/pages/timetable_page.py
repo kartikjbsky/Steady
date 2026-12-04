@@ -14,6 +14,8 @@ from PySide6.QtWidgets import (
     QHeaderView,
     QLabel,
     QLineEdit,
+    QComboBox,
+    QInputDialog,
     QMessageBox,
     QPushButton,
     QScrollArea,
@@ -233,6 +235,7 @@ class TimetablePage(BasePage):
         )
         self.repository = TimetableRepository(database)
         self.settings = SettingsRepository(database)
+        self.active_timetable_id = self._load_active_timetable_id()
         self.slots = self._load_saved_slots()
 
         scroll = QScrollArea()
@@ -247,6 +250,29 @@ class TimetablePage(BasePage):
         content.setSpacing(13)
 
         toolbar = QHBoxLayout()
+
+        toolbar.addWidget(QLabel("Timetable"))
+        self.timetable_selector = QComboBox()
+        self.timetable_selector.setMinimumWidth(180)
+        self.timetable_selector.setAccessibleName("Choose timetable")
+        self.timetable_selector.currentIndexChanged.connect(self._select_timetable)
+        toolbar.addWidget(self.timetable_selector)
+
+        self.new_timetable_button = QPushButton("＋ New")
+        self.rename_timetable_button = QPushButton("Rename")
+        self.duplicate_timetable_button = QPushButton("Duplicate")
+        self.delete_timetable_button = QPushButton("Delete")
+
+        self.new_timetable_button.clicked.connect(self._create_timetable)
+        self.rename_timetable_button.clicked.connect(self._rename_timetable)
+        self.duplicate_timetable_button.clicked.connect(self._duplicate_timetable)
+        self.delete_timetable_button.clicked.connect(self._delete_timetable)
+
+        toolbar.addWidget(self.new_timetable_button)
+        toolbar.addWidget(self.rename_timetable_button)
+        toolbar.addWidget(self.duplicate_timetable_button)
+        toolbar.addWidget(self.delete_timetable_button)
+
         self.range_label = QLabel("")
         self.range_label.setObjectName("muted")
         toolbar.addWidget(self.range_label)
@@ -297,6 +323,7 @@ class TimetablePage(BasePage):
         content.addStretch(1)
         scroll.setWidget(inner)
         self.layout.addWidget(scroll, 1)
+        self._refresh_timetable_selector()
         self.refresh()
 
     @staticmethod
@@ -311,26 +338,189 @@ class TimetablePage(BasePage):
             cursor = next_cursor
         return slots
 
+    def _load_active_timetable_id(self) -> int:
+        records = self.repository.list_timetables()
+        if not records:
+            raise RuntimeError("No timetable exists. Please restart Steady.")
+
+        raw = self.settings.get("active_timetable_id", "") or ""
+        try:
+            requested_id = int(raw)
+        except (TypeError, ValueError):
+            requested_id = -1
+
+        available = {int(record["id"]) for record in records}
+        if requested_id not in available:
+            default = next(
+                (r for r in records if r["name"] == "Default Timetable"),
+                records[0],
+            )
+            requested_id = int(default["id"])
+
+        self.settings.set("active_timetable_id", str(requested_id))
+        return requested_id
+
     def _load_saved_slots(self) -> list[tuple[str, str]]:
-        raw = self.settings.get("timetable_custom_slots", "") or ""
-        if raw:
+        raw = self.repository.get_slots_json(self.active_timetable_id)
+        if raw and raw != "[]":
             try:
                 parsed = json.loads(raw)
-                slots = normalise_time_slots((str(item[0]), str(item[1])) for item in parsed)
-                return slots
+                return normalise_time_slots(
+                    (str(item[0]), str(item[1])) for item in parsed
+                )
             except (ValueError, TypeError, IndexError, KeyError):
                 pass
 
-        # Read settings saved by the earlier uniform-block timetable version.
+        # Compatibility with older installations and newly created timetables.
+        legacy = self.settings.get("timetable_custom_slots", "") or ""
+        if legacy:
+            try:
+                parsed = json.loads(legacy)
+                return normalise_time_slots(
+                    (str(item[0]), str(item[1])) for item in parsed
+                )
+            except (ValueError, TypeError, IndexError, KeyError):
+                pass
+
         start = self.settings.get("timetable_start_time", self.DEFAULT_START) or self.DEFAULT_START
         end = self.settings.get("timetable_end_time", self.DEFAULT_END) or self.DEFAULT_END
         try:
-            interval = int(self.settings.get("timetable_interval_minutes", str(self.DEFAULT_INTERVAL)) or self.DEFAULT_INTERVAL)
+            interval = int(
+                self.settings.get(
+                    "timetable_interval_minutes", str(self.DEFAULT_INTERVAL)
+                ) or self.DEFAULT_INTERVAL
+            )
             if interval <= 0:
                 interval = self.DEFAULT_INTERVAL
             return normalise_time_slots(self._make_slots(start, end, interval))
         except (ValueError, TypeError):
-            return self._make_slots(self.DEFAULT_START, self.DEFAULT_END, self.DEFAULT_INTERVAL)
+            return self._make_slots(
+                self.DEFAULT_START, self.DEFAULT_END, self.DEFAULT_INTERVAL
+            )
+
+    def _refresh_timetable_selector(self) -> None:
+        records = self.repository.list_timetables()
+        self.timetable_selector.blockSignals(True)
+        self.timetable_selector.clear()
+
+        for record in records:
+            self.timetable_selector.addItem(
+                record["name"], int(record["id"])
+            )
+
+        index = self.timetable_selector.findData(self.active_timetable_id)
+        if index < 0 and records:
+            self.active_timetable_id = int(records[0]["id"])
+            index = 0
+
+        self.timetable_selector.setCurrentIndex(index)
+        self.timetable_selector.blockSignals(False)
+        self.settings.set("active_timetable_id", str(self.active_timetable_id))
+
+    def _select_timetable(self, index: int) -> None:
+        if index < 0:
+            return
+        selected = self.timetable_selector.itemData(index)
+        if selected is None or int(selected) == self.active_timetable_id:
+            return
+
+        self.active_timetable_id = int(selected)
+        self.settings.set("active_timetable_id", str(self.active_timetable_id))
+        self.slots = self._load_saved_slots()
+        self.refresh()
+
+    def _create_timetable(self) -> None:
+        name, ok = QInputDialog.getText(self, "New timetable", "Timetable name:")
+        if not ok:
+            return
+        try:
+            self.active_timetable_id = self.repository.create_timetable(name)
+        except Exception as exc:
+            QMessageBox.warning(self, "Could not create timetable", str(exc))
+            return
+
+        self.settings.set("active_timetable_id", str(self.active_timetable_id))
+        self.slots = self._load_saved_slots()
+        self._refresh_timetable_selector()
+        self.refresh()
+
+    def _rename_timetable(self) -> None:
+        records = self.repository.list_timetables()
+        current = next(
+            (r for r in records if int(r["id"]) == self.active_timetable_id),
+            None,
+        )
+        if not current:
+            return
+        if current["name"] == "Default Timetable":
+            QMessageBox.information(
+                self, "Default timetable",
+                "The Default Timetable cannot be renamed.",
+            )
+            return
+
+        name, ok = QInputDialog.getText(
+            self, "Rename timetable", "New name:", text=current["name"]
+        )
+        if not ok:
+            return
+        try:
+            self.repository.rename_timetable(self.active_timetable_id, name)
+        except Exception as exc:
+            QMessageBox.warning(self, "Could not rename timetable", str(exc))
+            return
+        self._refresh_timetable_selector()
+
+    def _duplicate_timetable(self) -> None:
+        name, ok = QInputDialog.getText(
+            self, "Duplicate timetable", "Name for the copy:"
+        )
+        if not ok:
+            return
+        try:
+            self.active_timetable_id = self.repository.duplicate_timetable(
+                self.active_timetable_id, name
+            )
+        except Exception as exc:
+            QMessageBox.warning(self, "Could not duplicate timetable", str(exc))
+            return
+
+        self.settings.set("active_timetable_id", str(self.active_timetable_id))
+        self.slots = self._load_saved_slots()
+        self._refresh_timetable_selector()
+        self.refresh()
+
+    def _delete_timetable(self) -> None:
+        records = self.repository.list_timetables()
+        current = next(
+            (r for r in records if int(r["id"]) == self.active_timetable_id),
+            None,
+        )
+        if not current:
+            return
+
+        answer = QMessageBox.question(
+            self,
+            "Delete timetable?",
+            f"Delete '{current['name']}' and all its activities?",
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.Cancel,
+            QMessageBox.StandardButton.Cancel,
+        )
+        if answer != QMessageBox.StandardButton.Yes:
+            return
+
+        try:
+            self.repository.delete_timetable(self.active_timetable_id)
+        except Exception as exc:
+            QMessageBox.warning(self, "Could not delete timetable", str(exc))
+            return
+
+        remaining = self.repository.list_timetables()
+        self.active_timetable_id = int(remaining[0]["id"])
+        self.settings.set("active_timetable_id", str(self.active_timetable_id))
+        self.slots = self._load_saved_slots()
+        self._refresh_timetable_selector()
+        self.refresh()
 
     @staticmethod
     def _format_time(value: str) -> str:
@@ -347,7 +537,7 @@ class TimetablePage(BasePage):
         )
         entries = {
             (int(item["weekday"]), item["start_time"]): item
-            for item in self.repository.list_entries()
+            for item in self.repository.list_entries(self.active_timetable_id)
         }
         self.table.clearContents()
         self.table.setRowCount(len(slots))
@@ -387,7 +577,7 @@ class TimetablePage(BasePage):
             return
         slot_start, slot_end = slots[row]
         weekday = column - 1
-        entry = self.repository.get_slot(weekday, slot_start)
+        entry = self.repository.get_slot(weekday, slot_start, self.active_timetable_id)
         dialog = TimetableEntryDialog(
             weekday_name=self.DAY_NAMES[weekday],
             slot_label=self._format_slot(slot_start, slot_end),
@@ -405,13 +595,14 @@ class TimetablePage(BasePage):
                 QMessageBox.StandardButton.Cancel,
             )
             if answer == QMessageBox.StandardButton.Yes:
-                self.repository.clear_slot(weekday, slot_start)
+                self.repository.clear_slot(weekday, slot_start, self.active_timetable_id)
         else:
             try:
                 self.repository.save_slot(
                     weekday=weekday,
                     start_time=slot_start,
                     **dialog.values(),
+                    timetable_id=self.active_timetable_id,
                 )
             except (ValueError, RuntimeError) as exc:
                 QMessageBox.warning(self, "Could not save timetable block", str(exc))
@@ -428,7 +619,7 @@ class TimetablePage(BasePage):
             return
         allowed_starts = {start for start, _end in values["slots"]}
         hidden_entries = [
-            entry for entry in self.repository.list_entries()
+            entry for entry in self.repository.list_entries(self.active_timetable_id)
             if entry["start_time"] not in allowed_starts
         ]
         if hidden_entries:
@@ -442,5 +633,5 @@ class TimetablePage(BasePage):
             return
 
         self.slots = values["slots"]
-        self.settings.set("timetable_custom_slots", json.dumps(self.slots))
+        self.repository.set_slots_json(self.active_timetable_id, json.dumps(self.slots))
         self.refresh()

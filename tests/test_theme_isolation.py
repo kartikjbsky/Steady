@@ -38,4 +38,4 @@ def test_dark_mode_does_not_select_the_paper_asset():
 
 def test_database_schema_version_includes_weekly_timetable():
     source = (ROOT / "database" / "db.py").read_text(encoding="utf-8")
-    assert "SCHEMA_VERSION = 5" in source
+    assert "SCHEMA_VERSION = 7" in source

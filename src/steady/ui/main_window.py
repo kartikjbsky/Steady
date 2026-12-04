@@ -12,6 +12,7 @@ from PySide6.QtWidgets import (
     QMainWindow,
     QPushButton,
     QStackedWidget,
+    QScrollArea,
     QVBoxLayout,
     QWidget,
 )
@@ -26,8 +27,10 @@ from steady.ui.pages.focus_page import FocusPage
 from steady.ui.pages.habits_page import HabitManagerPage
 from steady.ui.pages.reflection_page import ReflectionPage
 from steady.ui.pages.settings_page import SettingsPage
+from steady.ui.pages.spark_space_page import SparkSpacePage
 from steady.ui.pages.timetable_page import TimetablePage
 from steady.ui.pages.todo_page import TodoPage
+from steady.ui.welcome_screen import WelcomeScreen
 
 
 class MainWindow(QMainWindow):
@@ -43,6 +46,7 @@ class MainWindow(QMainWindow):
         ("Focus & Reminders", "Alt+7"),
         ("Progress", "Alt+8"),
         ("Reflection", "Alt+9"),
+        ("The Spark Space", "Alt+S"),
         ("Settings", "Alt+0"),
     )
 
@@ -67,19 +71,17 @@ class MainWindow(QMainWindow):
         sidebar_layout.setContentsMargins(21, 27, 19, 22)
         sidebar_layout.setSpacing(5)
 
-        # Use the supplied full wordmark in the sidebar; the icon-only asset is
-        # used for the application window and platform-specific package icons.
+        # Use the original Steady wordmark artwork to preserve its typography.
         logo_path = Path(__file__).resolve().parents[1] / "assets" / "steady_wordmark.png"
         logo = QLabel()
         logo.setAccessibleName("Steady logo")
         logo.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        logo.setFixedSize(190, 190)
+        logo.setFixedSize(150, 120)
         logo_pixmap = QPixmap(str(logo_path))
         if not logo_pixmap.isNull():
             logo.setPixmap(
                 logo_pixmap.scaled(
-                    190,
-                    190,
+                    120, 120,
                     Qt.AspectRatioMode.KeepAspectRatio,
                     Qt.TransformationMode.SmoothTransformation,
                 )
@@ -88,13 +90,15 @@ class MainWindow(QMainWindow):
             logo.setText("STEADY")
             logo.setObjectName("brand")
         sidebar_layout.addWidget(logo, alignment=Qt.AlignmentFlag.AlignHCenter)
+        sidebar_layout.addSpacing(16)
 
-        copyright = QLabel("© 2026 Kartikkumar Bagilavaidya\nAll rights reserved.")
+        copyright = QLabel("© 2026 All rights reserved.")
         copyright.setObjectName("muted")
         copyright.setAlignment(Qt.AlignmentFlag.AlignCenter)
         copyright.setWordWrap(True)
-        copyright.setStyleSheet("font-size: 7.5pt; line-height: 1.2;")
+        copyright.setStyleSheet("font-size: 7.5pt;")
         sidebar_layout.addWidget(copyright)
+        sidebar_layout.addSpacing(7)
 
         strapline = QLabel("A calmer way to organise your day")
         strapline.setObjectName("muted")
@@ -125,16 +129,31 @@ class MainWindow(QMainWindow):
             FocusPage(database),
             AnalyticsPage(database),
             ReflectionPage(database),
+            SparkSpacePage(database),
             SettingsPage(database, current_theme=current_theme, backup_notice=backup_notice),
         ]
-        self.pages[-1].theme_changed.connect(self.theme_changed.emit)
-        self.pages[-1].data_restored.connect(self._after_data_restore)
+        self.pages[10].theme_changed.connect(self.theme_changed.emit)
+        self.pages[10].data_restored.connect(self._after_data_restore)
         self.page_titles = [
             "Dashboard", "Daily plan", "To-do checklist", "Timetable", "Habits",
-            "Calendar", "Focus & Reminders", "Progress", "Reflection", "Settings"
+            "Calendar", "Focus & Reminders", "Progress", "Reflection", "The Spark Space", "Settings"
         ]
-        for page in self.pages:
-            self.stack.addWidget(page)
+        for index, page in enumerate(self.pages):
+            if index == 0:
+                dashboard_scroll = QScrollArea()
+                dashboard_scroll.setObjectName("dashboardScrollArea")
+                dashboard_scroll.setWidgetResizable(True)
+                dashboard_scroll.setFrameShape(QFrame.Shape.NoFrame)
+                dashboard_scroll.setHorizontalScrollBarPolicy(
+                    Qt.ScrollBarPolicy.ScrollBarAsNeeded
+                )
+                dashboard_scroll.setVerticalScrollBarPolicy(
+                    Qt.ScrollBarPolicy.ScrollBarAsNeeded
+                )
+                dashboard_scroll.setWidget(page)
+                self.stack.addWidget(dashboard_scroll)
+            else:
+                self.stack.addWidget(page)
 
         self.nav_group = QButtonGroup(self)
         self.nav_group.setExclusive(True)
@@ -162,7 +181,15 @@ class MainWindow(QMainWindow):
         root_layout.addWidget(sidebar)
         self.stack.setObjectName("pageStack")
         root_layout.addWidget(self.stack, 1)
-        self.setCentralWidget(root)
+
+        # Put the welcome page and the existing workspace inside one window.
+        # The OS sees one Steady top-level window throughout startup.
+        self.launch_stack = QStackedWidget()
+        self.welcome_page = WelcomeScreen()
+        self.launch_stack.addWidget(self.welcome_page)
+        self.launch_stack.addWidget(root)
+        self.setCentralWidget(self.launch_stack)
+        self.launch_stack.setCurrentWidget(self.welcome_page)
 
         self.nav_group.idClicked.connect(self.navigate)
         self.pages[0].open_day_requested.connect(self.open_day_from_dashboard)
@@ -174,6 +201,12 @@ class MainWindow(QMainWindow):
         self.pages[5].open_day_requested.connect(self.open_day_from_calendar)
         self.pages[6].open_daily_plan_requested.connect(lambda: self.navigate(1))
         self.navigate(0)
+
+    def show_welcome(self) -> None:
+        self.launch_stack.setCurrentWidget(self.welcome_page)
+
+    def show_dashboard(self) -> None:
+        self.launch_stack.setCurrentIndex(1)
 
     def closeEvent(self, event) -> None:
         """Persist an active timer as interrupted when the window closes."""
@@ -208,7 +241,7 @@ class MainWindow(QMainWindow):
         mode = settings.get("theme", "light") or "light"
         if mode not in {"light", "dark"}:
             mode = "light"
-        self.pages[9].set_current_theme(mode)
+        self.pages[10].set_current_theme(mode)
         self.theme_changed.emit(mode)
 
         self.pages[0].refresh()

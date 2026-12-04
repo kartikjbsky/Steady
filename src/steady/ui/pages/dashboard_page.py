@@ -57,8 +57,10 @@ class DashboardPage(BasePage):
         self.layout.addWidget(self.today_card)
 
         grid = QGridLayout()
-        grid.setHorizontalSpacing(12)
-        grid.setVerticalSpacing(12)
+        grid.setHorizontalSpacing(16)
+        grid.setVerticalSpacing(16)
+        grid.setColumnStretch(0, 3)
+        grid.setColumnStretch(1, 2)
         self.tasks_card = self._make_card("Next tasks")
         self.habits_card = self._make_card("Today's habits")
         self.reminders_card = self._make_card("Upcoming reminders")

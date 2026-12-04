@@ -18,7 +18,14 @@ def test_supplied_logo_assets_are_bundled():
 def test_sidebar_uses_full_wordmark_and_copyright():
     source = (ROOT / "src/steady/ui/main_window.py").read_text(encoding="utf-8")
     assert '"steady_wordmark.png"' in source
-    assert "Kartikkumar Bagilavaidya" in source
+    assert "Kartikkumar Bagilavaidya" not in source
+    assert '© 2026 All rights reserved.' in source
+    assert '© 2026 All rights reserved.' in source
+
+    settings_source = (
+        ROOT / "src/steady/ui/pages/settings_page.py"
+    ).read_text(encoding="utf-8")
+    assert "AUTHOR_NAME" in settings_source
     assert "All rights reserved." in source
     assert 'QLabel("STEADY")' not in source
 

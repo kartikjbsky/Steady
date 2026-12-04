@@ -214,6 +214,12 @@ class ReflectionPage(BasePage):
         self.empty_missed_label.setMinimumHeight(48)
         layout.addWidget(self.empty_missed_label)
 
+    def showEvent(self, event) -> None:
+        super().showEvent(event)
+        today = QDate.currentDate()
+        if self.date_input.date() != today:
+            self.date_input.setDate(today)
+
     def _date_changed(self, selected: QDate) -> None:
         self.load_day(date(selected.year(), selected.month(), selected.day()))
 

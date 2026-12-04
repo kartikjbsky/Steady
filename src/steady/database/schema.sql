@@ -138,15 +138,36 @@ CREATE INDEX IF NOT EXISTS idx_todo_items_deadline
 
 
 -- Recurring weekly timetable. Only populated cells are stored; blank cells are implicit.
+CREATE TABLE IF NOT EXISTS timetables (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL UNIQUE COLLATE NOCASE,
+    slots_json TEXT NOT NULL DEFAULT '[]',
+    created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+);
+
 CREATE TABLE IF NOT EXISTS timetable_entries (
     id          INTEGER PRIMARY KEY AUTOINCREMENT,
+    timetable_id INTEGER NOT NULL REFERENCES timetables(id) ON DELETE CASCADE,
     weekday     INTEGER NOT NULL CHECK (weekday BETWEEN 0 AND 6),
     start_time  TEXT NOT NULL CHECK (time(start_time) IS NOT NULL),
     title       TEXT NOT NULL CHECK (length(trim(title)) BETWEEN 1 AND 120),
     notes       TEXT NOT NULL DEFAULT '' CHECK (length(notes) <= 500),
     created_at  TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
     updated_at  TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
-    UNIQUE (weekday, start_time)
+    UNIQUE (timetable_id, weekday, start_time)
 );
 CREATE INDEX IF NOT EXISTS idx_timetable_entries_weekday_time
-    ON timetable_entries(weekday, start_time);
+    ON timetable_entries(timetable_id, weekday, start_time);
+
+
+-- The Spark Space
+CREATE TABLE IF NOT EXISTS spark_images (
+ id INTEGER PRIMARY KEY AUTOINCREMENT,
+ filename TEXT NOT NULL UNIQUE,
+ created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+);
+CREATE TABLE IF NOT EXISTS spark_quotes (
+ id INTEGER PRIMARY KEY AUTOINCREMENT,
+ text TEXT NOT NULL CHECK (length(trim(text)) BETWEEN 1 AND 2000),
+ created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+);

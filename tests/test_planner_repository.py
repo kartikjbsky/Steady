@@ -1,5 +1,6 @@
 from datetime import date
 from pathlib import Path
+import calendar
 
 from steady.database import Database
 from steady.repositories.planner_repository import PlannerRepository
@@ -86,9 +87,9 @@ def test_month_summary_counts_tasks_and_scheduled_habits(tmp_path: Path) -> None
     exercise = next(habit for habit in habits if habit["name"] == "Morning exercise")
     repository.set_habit_status(exercise["id"], day, "done")
 
-    summary = repository.get_month_summary(2026, 11)
+    summary = repository.get_month_summary(day.year, day.month)
 
-    assert len(summary) == 30
+    assert len(summary) == calendar.monthrange(day.year, day.month)[1]
     assert summary[day.isoformat()] == {
         "task_total": 2,
         "task_done": 1,
