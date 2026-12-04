@@ -25,7 +25,7 @@ def test_each_time_period_has_independent_editable_start_and_end_times():
     assert 'self.slots_table = QTableWidget(0, 2)' in page
     assert 'self.slots_table.setCellWidget(row, 0, self._make_time_input(start_time))' in page
     assert 'self.slots_table.setCellWidget(row, 1, self._make_time_input(end_time))' in page
-    assert 'self.settings.set("timetable_custom_slots", json.dumps(self.slots))' in page
+    assert 'self.repository.set_slots_json(self.active_timetable_id, json.dumps(self.slots))' in page
     assert 'self.settings.get("timetable_custom_slots", "")' in page
 
 

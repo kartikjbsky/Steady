@@ -62,7 +62,7 @@ def test_v1_database_migrates_to_current_schema_in_place(tmp_path: Path) -> None
     assert session["session_type"] == "focus"
     assert habit["category"] == "other"
     assert habit["start_date"] == "1970-01-01"
-    assert version == 5
+    assert version == 7
 
 
 def test_v2_database_migrates_habit_management_columns_in_place(tmp_path: Path) -> None:
@@ -92,7 +92,7 @@ def test_v2_database_migrates_habit_management_columns_in_place(tmp_path: Path) 
     assert habit["start_date"] == "1970-01-01"
     assert habit["reminder_enabled"] == 0
     assert habit["archived_at"] is None
-    assert version == 5
+    assert version == 7
 
 
 def test_v4_database_migrates_weekly_timetable_in_place(tmp_path: Path) -> None:
@@ -113,6 +113,6 @@ def test_v4_database_migrates_weekly_timetable_in_place(tmp_path: Path) -> None:
     timetable = database.fetch_all(
         "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'timetable_entries'"
     )
-    assert version == 5
+    assert version == 7
     assert todo[0]["title"] == "Existing checklist item"
     assert len(timetable) == 1

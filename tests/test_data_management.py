@@ -30,7 +30,7 @@ def test_backup_creates_valid_snapshot_and_integrity_report(tmp_path: Path):
 
     assert saved.exists()
     assert validation["integrity"] == "ok"
-    assert validation["schema_version"] == 5
+    assert validation["schema_version"] == 7
     assert report["row_counts"]["tasks"] == 1
     assert report["foreign_key_violations"] == 0
 
@@ -49,7 +49,7 @@ def test_restore_replaces_data_and_keeps_a_safety_copy(tmp_path: Path):
     assert task_titles == ["Task in backup"]
     assert safety.exists()
     assert service.validate_database_file(safety)["integrity"] == "ok"
-    assert service.integrity_report()["schema_version"] == 5
+    assert service.integrity_report()["schema_version"] == 7
 
 
 def test_restore_rejects_invalid_file_without_changing_live_database(tmp_path: Path):
@@ -89,7 +89,7 @@ def test_csv_export_contains_each_table_and_manifest(tmp_path: Path):
     assert (export_dir / "habits.csv").exists()
     assert (export_dir / "todo_items.csv").exists()
     assert (export_dir / "timetable_entries.csv").exists()
-    assert manifest["schema_version"] == 5
+    assert manifest["schema_version"] == 7
     assert manifest["tables"]["tasks"]["rows"] == 1
     assert "todo_items" in manifest["tables"]
     assert "timetable_entries" in manifest["tables"]
@@ -128,7 +128,7 @@ def test_restore_migrates_schema_v3_backup_and_preserves_its_data(tmp_path: Path
     safety = service.restore_from(old_backup)
 
     report = service.integrity_report()
-    assert report["schema_version"] == 5
+    assert report["schema_version"] == 7
     assert report["row_counts"]["todo_items"] == 0
     assert report["row_counts"]["timetable_entries"] == 0
     assert [row["title"] for row in PlannerRepository(database).list_tasks(__import__("datetime").date.today())] == ["Task from old backup"]
@@ -151,7 +151,7 @@ def test_restore_migrates_schema_v4_backup_and_preserves_todo_data(tmp_path: Pat
     safety = service.restore_from(old_backup)
 
     report = service.integrity_report()
-    assert report["schema_version"] == 5
+    assert report["schema_version"] == 7
     assert report["row_counts"]["timetable_entries"] == 0
     rows = database.fetch_all("SELECT title FROM todo_items")
     assert rows[0]["title"] == "Book ticket"

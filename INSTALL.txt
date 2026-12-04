@@ -1,0 +1,33 @@
+STEADY QUOTE IMAGE UPDATE
+
+This update uses your supplied transparent quote artwork and holds the welcome
+page for 5 seconds before switching to the Dashboard.
+
+Files replaced:
+  src/steady/app.py
+  src/steady/ui/welcome_screen.py
+
+File added:
+  src/steady/assets/fearless_quote.png
+
+The update assumes your current MainWindow already has the embedded welcome
+page integration and show_welcome()/show_dashboard() methods.
+
+INSTALL
+1. Close Steady.
+2. From the project root, back up the two files:
+   cp src/steady/app.py /tmp/steady-app-before-quote-image.py
+   cp src/steady/ui/welcome_screen.py /tmp/steady-welcome-before-quote-image.py
+3. Extract this ZIP into the project root, preserving folders.
+4. Activate your project environment:
+   source .venv/bin/activate
+5. Test source:
+   python -m steady
+6. If it looks right, rebuild:
+   python packaging/build_app.py
+7. Test the bundle directly:
+   ./dist/Steady/Steady
+
+The quote PNG has transparency and is scaled proportionally to the welcome
+window. The beige background remains #BDAA86. The database and user data are
+not changed. Do not update the installed app until the direct build works.

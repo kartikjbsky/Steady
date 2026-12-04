@@ -5,7 +5,7 @@ from contextlib import contextmanager
 from pathlib import Path
 from typing import Iterator
 
-SCHEMA_VERSION = 5
+SCHEMA_VERSION = 7
 SCHEMA_PATH = Path(__file__).with_name("schema.sql")
 
 DEFAULT_MISS_REASONS = (
@@ -150,9 +150,117 @@ class Database:
                         """CREATE INDEX IF NOT EXISTS idx_timetable_entries_weekday_time
                            ON timetable_entries(weekday, start_time)"""
                     )
-                    connection.execute(f"PRAGMA user_version = {SCHEMA_VERSION}")
+                    connection.execute("PRAGMA user_version = 5")
+                    current_version = 5
+
+                if current_version == 5:
+                    # v5 -> v6: Spark Space image and quote storage.
+                    connection.execute(
+                        "CREATE TABLE IF NOT EXISTS spark_images ("
+                        "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                        "filename TEXT NOT NULL UNIQUE, "
+                        "created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))"
+                        ")"
+                    )
+                    connection.execute(
+                        "CREATE TABLE IF NOT EXISTS spark_quotes ("
+                        "id INTEGER PRIMARY KEY AUTOINCREMENT, "
+                        "text TEXT NOT NULL CHECK (length(trim(text)) BETWEEN 1 AND 2000), "
+                        "created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))"
+                        ")"
+                    )
+                    connection.execute("PRAGMA user_version = 6")
+                    current_version = 6
+
+
+                if current_version == 6:
+                    # v6 -> v7: support independent named timetables.
+                    connection.execute(
+                        """CREATE TABLE IF NOT EXISTS timetables (
+                            id INTEGER PRIMARY KEY AUTOINCREMENT,
+                            name TEXT NOT NULL UNIQUE COLLATE NOCASE,
+                            slots_json TEXT NOT NULL DEFAULT '[]',
+                            created_at TEXT NOT NULL DEFAULT
+                                (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
+                        )"""
+                    )
+
+                    legacy_slots = connection.execute(
+                        "SELECT setting_value FROM app_settings "
+                        "WHERE setting_key = 'timetable_custom_slots'"
+                    ).fetchone()
+                    slots_json = legacy_slots["setting_value"] if legacy_slots else '[]'
+
+                    connection.execute(
+                        "INSERT OR IGNORE INTO timetables(name, slots_json) VALUES (?, ?)",
+                        ("Default Timetable", slots_json)
+                    )
+                    default_id = connection.execute(
+                        "SELECT id FROM timetables WHERE name = ?",
+                        ("Default Timetable",)
+                    ).fetchone()["id"]
+
+                    connection.execute(
+                        """CREATE TABLE timetable_entries_v7 (
+                            id INTEGER PRIMARY KEY AUTOINCREMENT,
+                            timetable_id INTEGER NOT NULL REFERENCES timetables(id)
+                                ON DELETE CASCADE,
+                            weekday INTEGER NOT NULL CHECK (weekday BETWEEN 0 AND 6),
+                            start_time TEXT NOT NULL CHECK (time(start_time) IS NOT NULL),
+                            title TEXT NOT NULL CHECK (length(trim(title)) BETWEEN 1 AND 120),
+                            notes TEXT NOT NULL DEFAULT '' CHECK (length(notes) <= 500),
+                            created_at TEXT NOT NULL DEFAULT
+                                (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+                            updated_at TEXT NOT NULL DEFAULT
+                                (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')),
+                            UNIQUE (timetable_id, weekday, start_time)
+                        )"""
+                    )
+                    connection.execute(
+                        """INSERT INTO timetable_entries_v7
+                           (id, timetable_id, weekday, start_time, title, notes,
+                            created_at, updated_at)
+                           SELECT id, ?, weekday, start_time, title, notes,
+                                  created_at, updated_at
+                           FROM timetable_entries""",
+                        (default_id,)
+                    )
+                    connection.execute("DROP TABLE timetable_entries")
+                    connection.execute(
+                        "ALTER TABLE timetable_entries_v7 RENAME TO timetable_entries"
+                    )
+                    connection.execute(
+                        """CREATE INDEX idx_timetable_entries_weekday_time
+                           ON timetable_entries(timetable_id, weekday, start_time)"""
+                    )
+                    connection.execute(
+                        """INSERT INTO app_settings(setting_key, setting_value)
+                           VALUES ('active_timetable_id', ?)
+                           ON CONFLICT(setting_key) DO NOTHING""",
+                        (str(default_id),)
+                    )
+                    connection.execute("PRAGMA user_version = 7")
+                    current_version = 7
 
             self._seed_defaults(connection)
+
+            # Ensure every installation has a default timetable.
+            connection.execute(
+                """INSERT INTO timetables(name, slots_json)
+                   SELECT 'Default Timetable', '[]'
+                   WHERE NOT EXISTS (
+                       SELECT 1 FROM timetables WHERE name = 'Default Timetable'
+                   )"""
+            )
+            default_timetable = connection.execute(
+                "SELECT id FROM timetables WHERE name = 'Default Timetable'"
+            ).fetchone()
+            connection.execute(
+                """INSERT INTO app_settings(setting_key, setting_value)
+                   VALUES ('active_timetable_id', ?)
+                   ON CONFLICT(setting_key) DO NOTHING""",
+                (str(default_timetable["id"]),)
+            )
 
     @staticmethod
     def _seed_defaults(connection: sqlite3.Connection) -> None:

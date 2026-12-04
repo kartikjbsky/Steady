@@ -1,222 +1,193 @@
 # Steady End User Licence Agreement (EULA)
 
-**Version:** 1.0 (draft for legal review)  
+**Version:** 1.1 (draft for review)  
 **Effective date:** 16 November 2026  
 **Software:** Steady desktop application  
-**Rights holder / Licensor:** Kartikkumar Bagilavaidya  
+**Rights holder:** Kartikkumar Bagilavaidya  
 **Contact:** kartikjbsky@gmail.com
 
-> **Important:** This is a working legal draft prepared from the product and
-> distribution choices supplied by the developer. It is not legal advice and
-> has not been reviewed by an Indian advocate. Have an Indian software/IP
-> lawyer review it before relying on it for public or paid distribution.
+> **Review notice:** This is a working draft prepared from the developer's
+> distribution policy. It is not legal advice and has not been reviewed by
+> an Indian advocate. The rights holder should obtain appropriate legal
+> review before relying on it as an enforceable agreement.
 
 ## 1. Agreement and acceptance
 
-This EULA is an agreement between you (“you” or “User”) and Kartikkumar
-Bagilavaidya (“Licensor”). It governs your installation and use of Steady,
-including updates and accompanying user documentation supplied by the
-Licensor (the “Software”).
+This EULA is an agreement between you ("User") and Kartikkumar Bagilavaidya
+("Licensor"). It governs your use of the Steady desktop application and
+accompanying materials ("Software").
 
-You accept this EULA by selecting **I Agree** in an acceptance screen presented
-before first use, or by signing a separate written agreement that incorporates
-these terms. If you do not agree, select **Decline** and do not install or use
-the Software. A copy of this EULA should remain available from the application
-and from the official download page.
+The Software must present this EULA before first use. You accept it by
+selecting **I Agree**. If you select **Decline**, the Software must close
+without allowing normal use.
 
-## 2. Ownership and reservation of rights
+The Licensor should retain a copy of this EULA with each official release.
+The acceptance mechanism and the version accepted should be implemented and
+recorded by the Software.
 
-The Software and the original materials included with it are protected by
-applicable intellectual-property laws. The Licensor retains all rights, title
-and interest in the original Steady materials, including original code,
-object code, application design, interface, documentation, original artwork,
-logos and branding, except for rights belonging to third parties.
+## 2. Ownership and copyright
 
-The Software is proprietary and is not open-source software. This EULA does
-not provide access to the source code or grant a source-code licence. All
-rights not expressly granted in this EULA are reserved.
+The Licensor retains ownership of the original Steady Materials, including
+the original source code, application code, interface, design, documentation,
+artwork, icons and branding, subject to applicable third-party rights.
 
-## 3. Free Personal Licence
+Steady is proprietary software. This EULA does not grant access to the
+proprietary source code or transfer ownership to the User.
 
-Subject to this EULA, the Licensor grants one individual a free-of-charge,
-limited, non-exclusive, non-transferable, non-sublicensable and revocable
-licence to install and use an authorised, unmodified binary copy of the
-Software for that individual's own private, personal and non-commercial
-purposes.
+Copyright:
+Copyright © 2026 Kartikkumar Bagilavaidya. All rights reserved, subject
+to applicable third-party rights and licences.
 
-The licence permits that individual to install and use the Software on more
-than one device owned or controlled by that same individual, provided the
-Software is not shared with other users and is not used for an organisation.
-The User may make a reasonable backup copy of the installer for the User's own
-personal recovery purposes. The backup copy must not be shared, published or
-sold.
+## 3. Free-of-charge permission to use
 
-Personal study, personal planning and household organisation are permitted.
-Use on behalf of an employer, business, client, institution, government body,
-association or other organisation is not personal use under this EULA, even if
-no direct fee is charged to the User.
+The Licensor grants the User a free-of-charge, worldwide, non-exclusive,
+non-transferable and non-sublicensable permission to install and use an
+authorised, unmodified binary distribution of Steady.
 
-## 4. Paid Commercial Licence
+This permission is available to individuals and organisations, including
+students, educators, universities, businesses, non-profits, institutions and
+government bodies.
 
-Commercial, organisational, professional, client-facing, service-bureau,
-workplace, institutional and revenue-generating use is not included in the
-Free Personal Licence. Such use requires a separate paid commercial licence
-signed by the Licensor before the commercial use begins.
+There is no subscription, commercial-use charge or per-user fee under this
+EULA. The User may use the Software for personal, educational, academic,
+professional, business or organisational purposes without paying the Licensor.
 
-The separate commercial agreement must specify, as applicable, the licensed
-legal entity, authorised users or seats, devices, permitted deployment,
-territory, licence term, fees and payment schedule, support, updates, renewal,
-and termination conditions. A quotation, invoice, payment or email discussion
-alone does not expand the permissions in this EULA unless the Licensor's
-written agreement expressly says that it grants the relevant commercial
-rights.
+The permission covers use of the Software, including installation on devices
+controlled by the User or the User's organisation. It does not transfer
+ownership of the Software or grant permission to redistribute it.
 
-Contact kartikjbsky@gmail.com to discuss commercial licensing. No pricing,
-seat count, service level or support commitment is created by this EULA.
+## 4. Redistribution and modification restrictions
 
-## 5. Restrictions
+Except where a third-party licence or mandatory law provides otherwise,
+the User must not, without prior written permission from the Licensor:
 
-Except where a restriction is prohibited by applicable mandatory law or by a
-third-party licence, you must not:
+1. Redistribute, republish, mirror, host, sell, rent, sublicense or otherwise
+   make the complete Steady application or its installer available to others.
+2. Upload the complete Steady installer or application bundle to another
+   website, repository, app store, file-sharing service or distribution
+   platform.
+3. Modify, adapt, translate, repackage or distribute derivative versions of
+   the proprietary Steady Materials.
+4. Publish, disclose or distribute Steady's proprietary source code.
+5. Remove, obscure or misrepresent the copyright, authorship or proprietary
+   notices supplied with Steady.
+6. Use the Steady name, logo or branding to imply that an unauthorised
+   modified version is official, approved or supported by the Licensor.
 
-1. sell, rent, lease, lend, sublicense, publish, mirror, host, distribute or
-   otherwise make the Software or installer available to another person;
-2. copy or distribute the source code, object code, application bundle or any
-   substantial part of the Steady Materials, except for the personal backup
-   expressly allowed in Section 3;
-3. modify, adapt, translate, merge, create derivative works from, or remove or
-   obscure proprietary notices in the Steady Materials;
-4. reverse engineer, decompile or disassemble the Software, or attempt to
-   derive its source code, except to the extent applicable law gives you a
-   right that cannot lawfully be restricted;
-5. bypass a licence, access-control or technical restriction, or use the
-   Software to build, market or distribute an unauthorised copy or derivative
-   product;
-6. use the Steady name, logos or brand assets to suggest that a product,
-   service or modified version is made, approved or supported by the Licensor;
-7. use the Software for a commercial or organisational purpose without the
-   separate paid commercial licence described in Section 4.
+The User may share links to the official Steady download page. The User may
+also retain a reasonable backup copy for the User's own recovery purposes,
+provided it is not shared or redistributed.
 
-You may share the official Steady download-page URL. Sharing the installer
-file itself is not permitted under the Free Personal Licence.
+Nothing in this section prohibits acts that applicable mandatory law permits
+or rights granted by applicable third-party component licences.
 
-## 6. Updates and support
+## 5. Third-party software
 
-The Licensor may provide updates, fixes or new versions but is not obliged to
-do so under the Free Personal Licence. An update remains subject to this EULA
-unless a later EULA expressly replaces it. Support, response times, maintenance
-and update entitlements for commercial users must be stated in their separate
-commercial agreement.
+The Software includes or depends on third-party components. These components
+remain governed by their own licences and copyright notices.
 
-## 7. Third-party software and open-source components
+Nothing in this EULA removes, restricts or replaces rights granted to the
+User under an applicable third-party licence. Where a third-party licence
+conflicts with a restriction in this EULA, that third-party licence governs
+the relevant component to the extent of the conflict.
 
-The Software may include or depend on third-party components, including
-libraries and tools identified in `THIRD_PARTY_NOTICES.md`. Those components
-remain governed by their own copyright notices and licence terms. Nothing in
-this EULA removes or restricts a right that a third-party licence grants to
-you. If a term of this EULA conflicts with a mandatory term of an applicable
-third-party licence, the applicable third-party licence controls for that
-component only.
+The User should consult THIRD_PARTY_NOTICES.md and the licence materials
+distributed with the relevant release.
 
-The User should retain and consult the third-party notices and licence texts
-provided with the relevant release. The Licensor must ensure that each binary
-release is accompanied by the notices and compliance materials required by
-the exact versions and modules distributed.
+## 6. Updates and availability
 
-## 8. User data and backups
+The Licensor may provide updates, fixes or new versions but is not obliged
+to maintain, update or support the Software indefinitely.
 
-Steady is designed as a local-first application. Planner information is stored
-in the operating-system application-data location on the device where the
-Software is used. The User is responsible for choosing an appropriate backup
-location, protecting access to the device and making regular backups of
-important information using the backup/export features supplied with the
-Software.
+A later release may include revised terms. Any material change should be
+identified by version and effective date and presented for acceptance where
+required.
 
-The User should not send private planner data, database files or backups to
-the Licensor unless the User intentionally chooses to do so for support or
-another stated purpose. If the User chooses to submit feedback through an
-external feedback form, the information submitted is handled by the form
-provider under its applicable terms and privacy practices. Do not include
-sensitive personal information in feedback unless it is necessary and the
-User is comfortable submitting it.
+## 7. User data and backups
 
-## 9. Privacy
+Steady is designed as a local-first application. Planner information is
+stored in the operating-system application-data location on the device
+where the Software is used.
 
-This EULA is not a standalone privacy policy. Any collection or processing of
-personal information by the Software or by a service used with it must be
-described accurately in a separate privacy notice where required by law. The
-Licensor must not describe the Software as having no telemetry, no network
-activity or no data collection unless that statement has been verified for the
-specific release and all bundled components.
+The User is responsible for maintaining suitable backups and protecting
+access to the device and its data.
 
-## 10. Disclaimer of warranties
+If the User voluntarily submits feedback through an external feedback form,
+the information submitted is handled by the form provider under its own
+terms and privacy practices. Users should not submit sensitive information
+unless necessary and appropriate.
+
+## 8. Privacy
+
+This EULA is not a standalone privacy policy. Any collection or processing
+of personal information by the Software or a service used with it must be
+described accurately in an applicable privacy notice.
+
+No statement about the absence of telemetry, network activity or data
+collection should be made without verification for the specific release
+and its bundled components.
+
+## 9. Disclaimer of warranties
 
 To the maximum extent permitted by applicable law, the Software is provided
-on an “as is” and “as available” basis. The Licensor does not warrant that the
-Software will be uninterrupted, error-free, compatible with every device or
-operating-system configuration, or suitable for every purpose. The User is
-responsible for evaluating whether the Software is suitable for the User's
-needs and for keeping independent backups of important data.
+"as is" and "as available", without a promise that it will be uninterrupted,
+error-free, compatible with every system or suitable for every purpose.
 
-Nothing in this EULA excludes a consumer guarantee, statutory right or other
-protection that cannot lawfully be excluded or limited.
+The User is responsible for determining whether the Software is suitable
+for the User's needs and for maintaining independent backups.
 
-## 11. Limitation of liability
+Nothing in this EULA excludes a statutory right, consumer protection or
+other legal protection that cannot lawfully be excluded or limited.
 
-To the maximum extent permitted by applicable law, the Licensor will not be
-liable for indirect, incidental, special, exemplary or consequential loss,
-including loss of profits, business, goodwill or data, arising from use of or
-inability to use the Software. Where liability cannot lawfully be excluded,
-it is limited to the minimum extent permitted by law. Nothing in this EULA
-limits liability for fraud, wilful misconduct, or any liability that cannot
-lawfully be limited.
+## 10. Limitation of liability
 
-## 12. Termination
+To the maximum extent permitted by applicable law, the Licensor will not
+be liable for indirect, incidental, special or consequential loss arising
+from the use of, or inability to use, the Software.
 
-The licence begins when you accept this EULA. You may end it at any time by
-stopping use of the Software and deleting the copies in your possession. The
-Licensor may terminate the licence if you materially breach this EULA and,
-where the breach can be corrected, fail to correct it within a reasonable
-period after written notice. On termination, you must stop using the Software
-and delete copies you control, except where retention is required by law.
+Where liability cannot lawfully be excluded, it is limited only to the
+extent permitted by applicable law. Nothing in this EULA excludes liability
+that cannot lawfully be excluded.
 
-Termination does not remove rights or obligations that accrued before
-termination, or rights that must survive by their nature.
+## 11. Termination
 
-## 13. Changes to this EULA
+The User may stop using the Software and delete copies under the User's
+control at any time.
 
-The Licensor may issue a revised EULA for a later version. A revised EULA
-should identify its version and effective date and be presented for acceptance
-where required. A material change to the terms for an existing paid commercial
-licence does not amend that separate agreement unless its change process
-permits it or the parties agree in writing.
+The Licensor may terminate the permission granted under this EULA in the
+event of a material breach, subject to applicable law and any required
+notice or opportunity to remedy the breach.
 
-## 14. Governing law and disputes
+Termination does not remove rights granted by third-party component
+licences or statutory rights that survive under applicable law.
 
-This EULA is governed by the laws of India, without displacing any mandatory
-consumer or other protections that apply to the User. The parties will first
-try in good faith to resolve a dispute through written communication. If it
-cannot be resolved, it may be brought before a court of competent jurisdiction
-in India. Nothing in this section removes a right to approach a consumer forum
-or other authority where applicable law permits it.
+## 12. Governing law and disputes
 
-## 15. General terms
+This EULA is governed by the laws of India, subject to mandatory legal
+protections applicable to the User.
 
-This EULA is the complete agreement about the User's permitted use of the
-Software under the Free Personal Licence, except for a separate signed
-commercial agreement and the applicable third-party component licences. If a
-provision is held unenforceable, the remaining provisions continue to apply
-to the extent permitted by law. A failure to enforce a provision is not a
-waiver of that provision.
+The parties will first attempt to resolve disputes through good-faith
+written communication. Any unresolved dispute may be brought before a
+court of competent jurisdiction in India, subject to applicable law.
 
-## 16. Contact and permissions
+## 13. General terms
+
+This EULA describes the permission granted for use of Steady. It does not
+replace a third-party component licence or any mandatory legal right.
+
+If a provision is held unenforceable, the remaining provisions continue
+to apply to the extent permitted by law. Failure to enforce a provision
+does not constitute a waiver of that provision.
+
+## 14. Contact and permissions
 
 **Rights holder:** Kartikkumar Bagilavaidya  
 **Email:** kartikjbsky@gmail.com  
 **Product:** Steady desktop application  
-**Copyright notice:** © 2026 Kartikkumar Bagilavaidya. All rights reserved,
-subject to third-party rights and licences.
+**Copyright:** © 2026 Kartikkumar Bagilavaidya.
 
-For permission to redistribute, modify, translate, access source code, use
-Steady commercially, or use the Steady name or logo outside the permissions
-above, obtain prior written permission from the Licensor.
+For written permission to redistribute, modify, repackage or otherwise
+use the proprietary Steady Materials beyond the permissions stated here,
+contact the Licensor.
+
+Sharing the official download-page URL is permitted.

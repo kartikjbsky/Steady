@@ -2,55 +2,75 @@ STEADY — PROPRIETARY SOFTWARE LICENCE
 
 Copyright © 2026 Kartikkumar Bagilavaidya. All rights reserved.
 
+1. OWNERSHIP
+
 Steady, including its original source code, object code, application design,
 user interface, documentation, original artwork, icons, visual identity and
-other original materials (collectively, the “Steady Materials”), is proprietary
-software owned by Kartikkumar Bagilavaidya, except for components and materials
-identified as third-party materials and governed by their respective licences.
+other original materials (collectively, the "Steady Materials"), is proprietary
+software owned by Kartikkumar Bagilavaidya, except for third-party components
+that remain subject to their respective licences.
 
-NO OPEN-SOURCE LICENCE IS GRANTED
+2. FREE-OF-CHARGE USE
 
-The Steady Materials are not released under the MIT, Apache, GPL, BSD or any
-other open-source licence. No right to access, copy, modify, adapt, publish,
-redistribute, sublicense, sell, rent, lease, host, or create derivative works
-from the Steady source code or other Steady Materials is granted except where
-expressly permitted in a separate written agreement signed by the rights holder
-or where a right cannot lawfully be restricted.
+The rights holder grants individuals and organisations a free-of-charge,
+worldwide, non-exclusive permission to install and use authorised, unmodified
+binary distributions of Steady.
 
-LIMITED FREE PERSONAL-USE PERMISSION
+This permission includes personal, educational, academic, professional,
+business, institutional and organisational use. No subscription, commercial
+licence fee or payment is required to use the authorised release.
 
-An individual may use an authorised, unmodified binary distribution of Steady
-for that individual's own private, non-commercial purposes, subject to the
-Steady End User Licence Agreement (EULA). This permission is personal,
-non-exclusive, non-transferable and revocable for material breach. It permits
-installation on devices owned or controlled by the same individual, but does
-not permit sharing the installer, publishing copies, or providing access to
-other users or organisations.
+The permission is limited to using Steady. It does not transfer ownership of
+the Software or grant access to its proprietary source code.
 
-PAID COMMERCIAL LICENCE
+3. REDISTRIBUTION AND MODIFICATION
 
-Use by a business, employer, client, institution, government body, service
-provider, or other organisation, and any professional or revenue-generating
-use, requires a separate paid commercial licence in a written agreement signed
-by the rights holder. No commercial rights arise merely from downloading,
-installing, or possessing Steady.
+Prior written permission from the rights holder is required to:
 
-THIRD-PARTY MATERIALS
+- Redistribute, republish, mirror, host or re-upload the complete Steady
+  application or its installer.
+- Distribute modified, adapted or derivative versions of Steady.
+- Publish or distribute Steady's proprietary source code.
+- Sublicense or commercially repackage the proprietary Steady Materials.
+- Remove, obscure or misrepresent the copyright and authorship notices.
 
-Third-party libraries, tools, fonts, media and other components are not owned
-by the Steady rights holder merely because they are bundled with Steady. They
-remain subject to their own licence terms. Those terms prevail for the relevant
-third-party component where they grant rights that differ from this notice.
-See THIRD_PARTY_NOTICES.md and the accompanying licence texts for details.
+Users may share the official download-page URL.
 
-TRADEMARKS
+These restrictions apply to the proprietary Steady Materials and do not
+override rights granted by applicable third-party component licences or
+mandatory provisions of law.
 
-The Steady name, logo and brand assets may not be used to imply endorsement,
-affiliation, or to market a modified or competing product without prior written
-permission. This notice does not claim that any trademark registration exists.
+4. THIRD-PARTY COMPONENTS
 
-For permissions and commercial licensing: kartikjbsky@gmail.com
+Steady contains or depends on third-party software, libraries, fonts and
+other materials. Those components are not claimed as original work owned by
+the Steady rights holder. They remain governed by their respective licences.
 
-This file is a proprietary rights notice and licence summary. The EULA contains
-the detailed end-user terms. Both should be reviewed by qualified legal counsel
-before commercial distribution.
+Where a third-party licence grants rights to copy, modify or redistribute
+that component, this licence does not remove or restrict those rights.
+
+Consult THIRD_PARTY_NOTICES.md and the licence materials accompanying the
+specific release.
+
+5. TRADEMARKS AND BRANDING
+
+The Steady name, logo and original brand assets may not be used to imply
+endorsement, affiliation or approval by the rights holder. This notice does
+not claim that any trademark registration exists.
+
+6. RESERVATION OF RIGHTS
+
+All rights in the original Steady Materials that are not expressly granted
+under this licence are reserved by the rights holder.
+
+7. CONTACT
+
+Rights holder: Kartikkumar Bagilavaidya
+Email: kartikjbsky@gmail.com
+
+For written permission to redistribute, modify or otherwise use the
+proprietary Steady Materials beyond the permissions above, contact the
+rights holder.
+
+This document is a working licence draft and should receive appropriate
+legal review before being relied upon for public distribution.

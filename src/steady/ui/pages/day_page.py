@@ -161,6 +161,7 @@ class DayPage(BasePage):
         self.task_table.setWordWrap(True)
         self.task_table.verticalHeader().setVisible(False)
         self.task_table.verticalHeader().setDefaultSectionSize(48)
+        self.task_table.setMinimumHeight(420)  # Show approximately 7–8 tasks
         self.task_table.setSelectionBehavior(QAbstractItemView.SelectionBehavior.SelectRows)
         self.task_table.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
         self.task_table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)

@@ -136,6 +136,6 @@ def test_v3_database_migrates_to_todo_schema_without_losing_existing_data(tmp_pa
         "SELECT name FROM sqlite_master WHERE type = 'table' AND name = 'todo_items'"
     )
     existing_tasks = database.fetch_all("SELECT title FROM tasks")
-    assert version == 5
+    assert version == 7
     assert len(tables) == 1
     assert existing_tasks[0]["title"] == "Existing daily task"

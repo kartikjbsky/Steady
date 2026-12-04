@@ -31,4 +31,4 @@ def test_visual_asset_and_current_schema_are_preserved():
     asset = ROOT / "assets" / "ambient_threads.png"
     db = (ROOT / "database" / "db.py").read_text(encoding="utf-8")
     assert asset.is_file()
-    assert "SCHEMA_VERSION = 5" in db
+    assert "SCHEMA_VERSION = 7" in db

@@ -16,6 +16,7 @@ from PySide6.QtWidgets import (
     QLineEdit,
     QMessageBox,
     QPushButton,
+    QSizePolicy,
     QTableWidget,
     QTableWidgetItem,
     QTimeEdit,
@@ -181,15 +182,17 @@ class TodoPage(BasePage):
         for column in (1, 2, 3, 4):
             self.table.horizontalHeader().setSectionResizeMode(column, QHeaderView.ResizeMode.ResizeToContents)
         self.table.setMinimumHeight(150)
-        self.table.setMaximumHeight(520)
+        self.table.setSizePolicy(
+            QSizePolicy.Policy.Expanding,
+            QSizePolicy.Policy.Expanding,
+        )
         self.table.setAccessibleName("To-do checklist")
-        self.layout.addWidget(self.table)
+        self.layout.addWidget(self.table, 1)
 
         note = QLabel("Alerts are delivered while Steady is open. If a deadline passes while the app is closed, its alert appears the next time Steady runs.")
         note.setObjectName("muted")
         note.setWordWrap(True)
         self.layout.addWidget(note)
-        self.layout.addStretch(1)
 
         self.notification_timer = QTimer(self)
         self.notification_timer.setInterval(30_000)

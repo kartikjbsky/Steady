@@ -3,6 +3,7 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+from PySide6.QtCore import QTimer
 from PySide6.QtGui import QFont, QFontDatabase, QIcon
 from PySide6.QtWidgets import QApplication
 
@@ -44,8 +45,6 @@ def main() -> int:
     database.initialize()
     settings = SettingsRepository(database)
 
-    # Create one validated local backup at most every 24 hours. A backup
-    # failure must not prevent the user from opening their planner.
     backup_notice: str | None = None
     data_service = DataManagementService(database)
     try:
@@ -77,5 +76,15 @@ def main() -> int:
         settings.set("theme", mode)
 
     window.theme_changed.connect(handle_theme_change)
+
+    # Keep the quote visible long enough to read. The timer begins after the
+    # MainWindow and welcome page have been constructed and shown.
     window.show()
+    window.show_welcome()
+    QTimer.singleShot(5000, window.show_dashboard)
+
     return app.exec()
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
